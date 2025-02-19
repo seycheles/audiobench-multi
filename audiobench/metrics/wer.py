@@ -50,7 +50,7 @@ def compute_wer(
         hyp_tokens = hyp.split()
 
         if len(ref_tokens) == 0:
-            # Edge case: empty reference
+            # Edge case: skip if reference is empty (no ground truth words)
             total_errors += len(hyp_tokens)
             continue
 
