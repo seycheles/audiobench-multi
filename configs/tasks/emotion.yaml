@@ -1,0 +1,7 @@
+# Emotion recognition task configuration
+
+task: emotion
+dataset: iemocap
+split: test
+max_samples: null
+sample_rate: 16000

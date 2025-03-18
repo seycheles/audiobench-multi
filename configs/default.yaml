@@ -1,0 +1,16 @@
+# AudioBench-Multi default configuration
+# Override any of these via CLI flags
+
+model: "whisper-base"
+device: null  # auto-detect
+
+tasks:
+  - asr
+  - emotion
+
+batch_size: 8
+cache_audio: true
+output_dir: ./results
+
+# Logging
+log_level: INFO

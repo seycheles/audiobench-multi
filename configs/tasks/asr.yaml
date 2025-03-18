@@ -1,0 +1,8 @@
+# ASR task configuration
+
+task: asr
+dataset: librispeech-test-clean
+split: test
+max_samples: null  # null = use full test set
+normalize: true
+sample_rate: 16000
