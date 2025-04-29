@@ -93,3 +93,8 @@ def compute_cer(
         total_chars += len(ref_chars)
 
     return total_errors / total_chars if total_chars > 0 else 0.0
+
+
+def wer_score(hypothesis: str, reference: str) -> float:
+    """Convenience wrapper for single-pair WER."""
+    return compute_wer([hypothesis], [reference])
