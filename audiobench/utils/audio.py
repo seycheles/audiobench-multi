@@ -131,7 +131,7 @@ def add_noise(
         # For now fall back to shaped noise as proxy
         noise = rng.standard_normal(len(audio)).astype(np.float32)
         if noise_type == "music":
-            # Simple low-pass filter to approximate music-like noise
+            # Very rough approximation — ideally load actual music noise files
             from scipy.ndimage import uniform_filter1d
             noise = uniform_filter1d(noise, size=32)
     else:
