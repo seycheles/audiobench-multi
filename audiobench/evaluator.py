@@ -58,6 +58,7 @@ class Evaluator:
             Dict mapping task name -> result dict with metrics and metadata.
         """
         tasks_to_run = self.task_names or TaskRegistry.list_tasks()
+        # TODO: support running tasks sequentially across multiple datasets
         if not tasks_to_run:
             raise RuntimeError("No tasks registered or specified.")
 
