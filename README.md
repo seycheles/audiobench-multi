@@ -257,3 +257,5 @@ Thanks to the Vector Institute for compute access.
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+<!-- Updated with benchmark results from initial experiments, June 2025 -->
