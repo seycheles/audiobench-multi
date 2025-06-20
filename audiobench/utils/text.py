@@ -93,5 +93,5 @@ def normalize_locale(text: str, locale: str = "en") -> str:
         text = re.sub(r"\s+", "", text)
         return text
 
-    # Default to English normalization
+    # Default: English normalization (handles most test languages)
     return normalize_text(text)
