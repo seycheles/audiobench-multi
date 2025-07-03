@@ -161,3 +161,7 @@ class Evaluator:
                 )
 
         logger.info(f"Results saved to {self.output_dir}")
+
+    def clear_cache(self):
+        """Clear the audio cache to free memory."""
+        self._audio_cache.clear()
