@@ -142,3 +142,25 @@ def add_noise(
     scaling = np.sqrt(target_noise_power / (noise_power + 1e-9))
 
     return (audio + scaling * noise).astype(np.float32)
+
+
+def collate_audio_batch(audios, target_length: int = None):
+    """Stack variable-length audio arrays into a padded batch tensor.
+
+    Args:
+        audios: List of 1D float32 numpy arrays.
+        target_length: Pad/trim to this length. Defaults to max length in batch.
+
+    Returns:
+        2D float32 array of shape (batch_size, target_length).
+    """
+    import numpy as np
+
+    if target_length is None:
+        target_length = max(len(a) for a in audios)
+
+    batch = np.zeros((len(audios), target_length), dtype=np.float32)
+    for i, audio in enumerate(audios):
+        n = min(len(audio), target_length)
+        batch[i, :n] = audio[:n]
+    return batch
