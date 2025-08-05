@@ -160,7 +160,7 @@ class Evaluator:
                     f"{task},{meta.get('model','')},{meta.get('n_samples','')},{meta.get('elapsed_sec','')}\n"
                 )
 
-        logger.info(f"Results saved to {self.output_dir}")
+        logger.info(f"Results saved to {self.output_dir} (JSON + CSV)")
 
     def clear_cache(self):
         """Clear the audio cache to free memory."""
