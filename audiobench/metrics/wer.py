@@ -98,3 +98,25 @@ def compute_cer(
 def wer_score(hypothesis: str, reference: str) -> float:
     """Convenience wrapper for single-pair WER."""
     return compute_wer([hypothesis], [reference])
+
+
+def compute_hallucination_score(
+    hypothesis: str,
+    reference: str,
+    threshold: float = 0.5,
+) -> float:
+    """Rough hallucination score: fraction of hypothesis n-grams not in reference.
+
+    Not a proper hallucination metric — just a quick proxy useful for
+    flagging weird model outputs. A proper metric would use a language model.
+
+    Returns a float in [0, 1] where 1 means total hallucination.
+    """
+    hyp_ngrams = set(zip(*[hypothesis.split()[i:] for i in range(2)]))
+    ref_ngrams = set(zip(*[reference.split()[i:] for i in range(2)]))
+
+    if not hyp_ngrams:
+        return 0.0
+
+    not_in_ref = len(hyp_ngrams - ref_ngrams)
+    return not_in_ref / len(hyp_ngrams)
