@@ -259,3 +259,17 @@ Thanks to the Vector Institute for compute access.
 MIT License. See [LICENSE](LICENSE) for details.
 
 <!-- Updated with benchmark results from initial experiments, June 2025 -->
+
+---
+
+## Contributing
+
+Issues and PRs are welcome. For big changes, please open an issue first.
+
+```bash
+git clone https://github.com/seycheles/audiobench-multi
+pip install -e ".[dev]"
+pytest tests/ -v
+```
+
+Please keep test coverage for new task and metric code.
