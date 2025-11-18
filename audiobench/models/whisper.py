@@ -63,3 +63,7 @@ class WhisperLargeV3Model(WhisperBaseModel):
 
 # Alias for convenience
 WhisperModel = WhisperBaseModel
+
+
+# Note: Whisper model loading is not thread-safe due to the global model cache.
+# If running multiple tasks in parallel threads, instantiate separate model objects.
